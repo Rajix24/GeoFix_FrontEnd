@@ -1,16 +1,19 @@
+import { CreateIntervention } from "@/apis/intervenstion";
 import { getOneSite } from "@/apis/Site.api";
 import Map from "@/components/map";
 import { Button } from "@/components/ui/button";
 import { getUserFromCookies } from "@/utils/GestionCookies";
 import userCurrentLocalisation from "@/utils/postionLive";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 
 export default function TechnicienShow() {
   const [site, setSite] = useState({});
   const [userLocalistation, setUserLocalisation] = useState(null);
-
+    const navigate = useNavigate()
   const { id } = useParams();
+
+
   useEffect(() => {
     const getCurrentSite = async () => {
       const data = await getOneSite(id);
@@ -18,6 +21,9 @@ export default function TechnicienShow() {
     };
     getCurrentSite();
   }, []);
+
+
+  
   useEffect(() => {
     let isMounted = true;
     userCurrentLocalisation().then((result) => {
@@ -43,12 +49,35 @@ export default function TechnicienShow() {
     }
 
     console.log(user.id); // wehave user id
-    console.log(site._id); //we have site in it (id)
+    console.log(site); //we have site in it (id)
     console.log("status is pandding"); // status by default
-    console.log("name",userLocalistation); 
-    // that is return the  position actual
+    console.log(userLocalistation); 
 
-    console.log("userCurrentLocalisation");
+    //     const siteData = {
+    //   ...formData,
+    //   client: user.id,
+    //   location: {
+    //     type: "Point",
+    //     coordinates: [position.lat, position.lng],
+    //   },
+    // };
+    const localisation ={
+        location: {
+            type: "Point",
+            coordinates: userLocalistation
+        }
+    }
+// I will add status and I will add the creation day 
+// default
+    const obj = {
+        ...localisation,
+        technicien: user.id,
+        site: site._id,
+        client:site.client,
+    }
+    console.log("obj =>",obj)
+    CreateIntervention(obj)
+    navigate("/technicien/interventions")
   };
   return (
     <div className=" flex flex-col gap-3">

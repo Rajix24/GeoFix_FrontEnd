@@ -53,8 +53,6 @@ export default function Map({ position, handleEvent = null, onhandle }) {
   const positions = getPositions(position);
   const mapCenter = positions[0]? positions[0]: [4.6295, 0.9811];
 
-  console.log("map center",mapCenter)
-  console.log("position 0",position[0])
 
   return (
     positions[0] &&
