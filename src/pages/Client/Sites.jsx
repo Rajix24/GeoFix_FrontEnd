@@ -20,7 +20,7 @@ export default function Sites() {
   //   enum: ["pending", "active", "inactive", "completed", "archived"],
   const TableData = {
     data: Sites,
-    columns: ["name", "description", "title", "status", "createdAt"],
+    columns: ["name", "description", "title",  "createdAt"],
     actions: [
       {
         name: "Vue",

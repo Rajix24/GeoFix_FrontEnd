@@ -1,8 +1,9 @@
 import { getIntervention, startIntervention } from "@/apis/intervenstion";
 import Map from "@/components/map";
-import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
+// UI
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -34,10 +35,10 @@ export default function TechnicienShowIntervention() {
   const { site, client, location } = locations.state?.intervention;
   const position = [location.coordinates, site.location.coordinates];
   console.log("intervention=> ", intervention);
-  const handlerStart = async () => {
-    console.log("name");
-    alert("Button triggered!");
-  };
+//   const handlerStart = async () => {
+//     console.log("name");
+//     alert("Button triggered!");
+//   };
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
@@ -188,6 +189,7 @@ export default function TechnicienShowIntervention() {
                 });
                 console.log("Update=>", update);
                 setIntervention(update.intervention);
+                alert(`you started intervetion for ${client.name}`)
               }}
               className="w-full gap-2 sm:w-auto"
             >

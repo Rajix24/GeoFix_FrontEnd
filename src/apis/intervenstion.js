@@ -85,3 +85,28 @@ export async function startIntervention(id, information) {
     console.log(error);
   }
 }
+// I need to create api for getting the intervetion that is close to him
+
+export async function ClientMyIntervetion(id){
+   try {
+    const res = await fetch(`${URL}/interventions/client/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-type": "application/json",
+      },
+      credentials: "include",
+    });
+    if (!res.ok) {
+      console.log("error in request get intervention user");
+    }
+    const interventions = await res.json();
+    console.log("level of the function api=>", interventions)
+    return interventions;
+  } catch (error) {
+    console.log("can't get intervention oF user");
+    console.log(error);
+  }   
+}
+
+
+
